@@ -12,13 +12,6 @@ const PanicTerminal = () => {
   ]);
   const [currentMessage, setCurrentMessage] = useState('');
   
-  const terminalMessages = [
-    'INITIALIZING PANIC TERMINAL...',
-    'SCANNING ANXIETY PATTERNS...',
-    'LOADING COPING MECHANISMS...',
-    'SYSTEM READY FOR SUPPORT'
-  ];
-  
   const handleSendMessage = () => {
     if (currentMessage.trim()) {
       const newMessage = {
@@ -61,13 +54,20 @@ const PanicTerminal = () => {
   };
   
   useEffect(() => {
+    const messages = [
+      'INITIALIZING PANIC TERMINAL...',
+      'SCANNING ANXIETY PATTERNS...',
+      'LOADING COPING MECHANISMS...',
+      'SYSTEM READY FOR SUPPORT'
+    ];
+    
     let currentMessage = 0;
     let currentChar = 0;
     
     const typeWriter = () => {
-      if (currentMessage < terminalMessages.length) {
-        if (currentChar < terminalMessages[currentMessage].length) {
-          setTerminalText(prev => prev + terminalMessages[currentMessage][currentChar]);
+      if (currentMessage < messages.length) {
+        if (currentChar < messages[currentMessage].length) {
+          setTerminalText(prev => prev + messages[currentMessage][currentChar]);
           currentChar++;
           setTimeout(typeWriter, 50);
         } else {
